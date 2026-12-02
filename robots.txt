@@ -7,6 +7,9 @@ Disallow: /feedback-form.html
 Disallow: /get
 
 # AI crawlers
+User-agent: OAI-SearchBot
+Allow: /
+
 User-agent: GPTBot
 Allow: /
 

@@ -208,6 +208,13 @@
 
   <!-- Blog posts -->
   <url>
+    <loc>https://www.revalidationaicopilot.co.uk/blog/nmc-revalidation-feedback-links.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
     <loc>https://www.revalidationaicopilot.co.uk/blog/what-is-nmc-revalidation.html</loc>
     <lastmod>2026-05-14</lastmod>
     <changefreq>monthly</changefreq>
