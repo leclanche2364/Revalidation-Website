@@ -44,20 +44,6 @@
     </video:video>
   </url>
 
-  <!-- Audit article: audit explainer (TikTok) -->
-  <url>
-    <loc>https://www.revalidationaicopilot.co.uk/blog/what-happens-nmc-revalidation-audit.html</loc>
-    <video:video>
-      <video:thumbnail_loc>https://www.revalidationaicopilot.co.uk/assets/videos/7657896250213256470.jpg</video:thumbnail_loc>
-      <video:title>NMC revalidation audit: what the NMC actually checks</video:title>
-      <video:description>Your NMC revalidation has been selected for audit. What the NMC actually checks, what happens if something is missing, and how to be ready before that email arrives.</video:description>
-      <video:player_loc>https://www.tiktok.com/embed/v2/7657896250213256470</video:player_loc>
-      <video:publication_date>2026-07-02</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:live>no</video:live>
-    </video:video>
-  </url>
-
   <!-- 5 mistakes article: 5 mistakes video (TikTok) -->
   <url>
     <loc>https://www.revalidationaicopilot.co.uk/blog/5-common-nmc-revalidation-mistakes.html</loc>
