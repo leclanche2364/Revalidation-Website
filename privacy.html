@@ -183,7 +183,7 @@
       <div class="brand">
         <h1>Privacy Policy</h1>
         <p>Revalidation Copilot &middot; Operated by <strong>Beemal Innovation Ltd</strong></p>
-        <p class="small muted">Effective date: <strong>01/03/2026</strong></p>
+        <p class="small muted">Effective date: <strong>5 December 2026</strong></p>
       </div>
       <div class="pillbar" aria-label="Quick links">
         <span class="pill" title="Contact email">Support: <a href="mailto:support@revalidationaicopilot.co.uk">support@revalidationaicopilot.co.uk</a></span>
@@ -226,11 +226,11 @@
         <section id="summary">
           <h2>1. Quick summary</h2>
           <ul>
-            <li><strong>We don't sell your data</strong> and we don't use your data for third-party advertising.</li>
-            <li><strong>Freemium app:</strong> the core toolkit is free. Pro features (AI drafting, PDF export) are available via subscription or purchase through Apple App Store / Google Play (see section 7).</li>
+            <li><strong>We don't sell your data</strong> or share portfolio text with advertisers. Selected app events may be used for attribution and campaign measurement.</li>
+            <li><strong>Free tier and Pro subscription:</strong> mobile purchases use Apple App Store or Google Play. Web subscriptions use Stripe (see section 7).</li>
             <li><strong>Your portfolio content is private</strong>: entries you create (CPD, reflections, feedback notes, hours) are stored to provide the service.</li>
             <li><strong>Beemal Innovation may email you about its other products</strong> (for example, Shiftlyx). You can opt out any time. We never share your email with third parties for their marketing.</li>
-            <li><strong>No patient-identifiable data:</strong> please avoid entering patient names/IDs or anything that could identify individuals.</li>
+            <li><strong>Do not enter patient-identifiable data:</strong> avoid names, IDs, or details that could identify a patient or another person.</li>
             <li><strong>You can delete your account:</strong> in-app deletion path (where available) and a web deletion request link is provided (section 13).</li>
           </ul>
           <div class="notice">
@@ -247,6 +247,7 @@
           <p class="small">
             Contact: <a href="mailto:support@revalidationaicopilot.co.uk">support@revalidationaicopilot.co.uk</a>
           </p>
+          <p class="small">Address: Arden Place, Luton LU2 7YE</p>
           <a class="toplink" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'}); return false;">Back to top</a>
         </section>
 
@@ -280,28 +281,37 @@
 
           <h3>3.4 Voice & speech data (only if you enable it)</h3>
           <ul>
-            <li>Audio you provide for transcription (processed to produce text).</li>
+            <li>Audio you choose to record or upload for transcription. It is sent through our service to OpenAI to produce text.</li>
             <li>Transcribed text produced from your audio input.</li>
           </ul>
 
           <h3>3.5 Payments & purchase information</h3>
           <ul>
-            <li>Purchase/subscription status and related technical identifiers needed to confirm entitlement (for example, transaction/receipt validation signals).</li>
-            <li>We do not receive or store your full card details. Payment is handled by Apple/Google and/or their payment processors.</li>
+            <li>Mobile purchases are processed by Apple App Store or Google Play. Web subscriptions are processed by Stripe through Stripe Checkout and the Stripe billing portal.</li>
+            <li>We receive purchase or subscription status and identifiers needed to confirm and manage your entitlement. Stripe, Apple or Google process your payment details for the channel you choose.</li>
+            <li>We do not receive or store your full payment card details.</li>
           </ul>
 
           <h3>3.6 Device & technical data</h3>
           <ul>
             <li>Device and app information (e.g., device model, OS version, app version, locale/timezone).</li>
             <li>Diagnostics to maintain reliability and security (e.g., crash reports, error logs). Where possible, we minimise these logs and avoid including your portfolio content.</li>
+            <li>Analytics may include app and device identifiers, pseudonymous account IDs, plan or profession labels, screen views, feature events, interactions, and session replay data. We use masking and screen occlusion on sensitive areas where configured.</li>
           </ul>
 
-          <h3>3.7 What we do <em>not</em> collect</h3>
+          <h3>3.7 Public website visits and attribution</h3>
+          <p>The public marketing website uses Google Analytics and a source-attribution tracker. Google Analytics may use cookies or similar technologies. These tools may collect page paths and URLs, referring URLs, campaign source, medium and campaign labels, and browser user-agent information. When a page URL contains campaign tags, the browser stores first-touch and last-touch attribution values in local storage. The tracker sends pageview details to a Cloudflare Worker, where they are stored in Notion and Supabase for traffic and campaign reporting. This website tracking is separate from your portfolio content. Normal network requests also expose an IP address to the providers handling those requests.</p>
+
+          <h3>3.8 Photo metadata and sensitive information</h3>
+          <ul>
+            <li>The App does not request your current device location. A photo you choose to upload may contain embedded location or other file metadata, which may be stored with that evidence.</li>
+            <li>The App is not designed to store patient records. Portfolio content you choose to enter may include sensitive or special-category information. If you enter it, we process it as part of the content and features you request. Do not enter patient-identifiable information or information you are not authorised to use.</li>
+          </ul>
+
+          <h3>3.9 Information we do not require</h3>
           <ul>
             <li>We do not require your NHS employer details.</li>
             <li>We do not require your NMC PIN.</li>
-            <li>We do not collect precise location data.</li>
-            <li>We do not knowingly collect special category data unless you choose to type it into a portfolio entry (and you should avoid doing so).</li>
           </ul>
 
           <a class="toplink" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'}); return false;">Back to top</a>
@@ -316,6 +326,7 @@
             <li><strong>Operate optional features</strong>: reminders/notifications, microphone/speech features (only if enabled).</li>
             <li><strong>Support</strong>: respond to enquiries, troubleshoot issues, and provide customer support.</li>
             <li><strong>Improve reliability</strong>: diagnose crashes/bugs and improve performance.</li>
+            <li><strong>Measure website traffic and campaign referrals</strong>: understand how people find our public website and which pages they visit.</li>
           </ul>
           <p><strong>We do not sell your personal data</strong> and we do not share your portfolio content for third-party marketing.</p>
 
@@ -334,10 +345,10 @@
 
           <h3>Lawful basis (UK GDPR)</h3>
           <ul>
-            <li><strong>Contract</strong> — to provide the App you requested.</li>
-            <li><strong>Legitimate interests</strong> — to keep the App secure, prevent fraud, send marketing about our related products to existing users, and improve reliability (balanced against your rights).</li>
-            <li><strong>Consent</strong> — for optional permissions such as microphone access, speech recognition, and notifications (you can withdraw in device settings).</li>
-            <li><strong>Legal obligation</strong> — where we must retain limited records (e.g., tax/accounting, compliance, or responding to lawful requests).</li>
+            <li><strong>Contract:</strong> to provide the App and features you request.</li>
+            <li><strong>Legitimate interests:</strong> to secure the App, prevent fraud, respond to support requests, improve reliability and usability, and, where permitted by law, send information about our own related products to existing users. These interests are balanced against your rights, and you can opt out of marketing.</li>
+            <li><strong>Consent:</strong> for optional web analytics when you choose “Allow analytics” and for permissions where consent is required. You can change the web analytics choice in Settings and withdraw device permissions in device settings.</li>
+            <li><strong>Legal obligation:</strong> to retain limited records or respond to lawful requests where required.</li>
           </ul>
 
           <a class="toplink" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'}); return false;">Back to top</a>
@@ -349,6 +360,7 @@
             The App uses artificial intelligence to help generate draft text based on what you input (for example, drafting reflective accounts or improving structure/clarity).
             AI outputs are automated suggestions and may be incomplete, inaccurate, or unsuitable without review.
           </p>
+          <p>OpenAI processes the text and context needed for an AI feature you request. For “Does this count?”, this includes your question and the activity details you select. The question is not added to your portfolio unless you choose to save related content.</p>
           <ul>
             <li>You control what you input and what you save.</li>
             <li>You remain responsible for reviewing, editing, and verifying any content you choose to rely on for professional or regulatory purposes.</li>
@@ -365,7 +377,7 @@
         <section id="voice">
           <h2>6. Voice & speech features</h2>
           <p>
-            If you enable voice features, your device microphone is used to capture audio so the App can transcribe speech into text and assist drafting.
+            If you choose voice transcription, your device microphone records the audio you provide. The audio is sent through our service to OpenAI for transcription. The transcript is returned to the App so you can review and choose what to save.
           </p>
           <ul>
             <li>You can disable microphone permissions at any time in your device settings.</li>
@@ -377,14 +389,13 @@
         <section id="payments">
           <h2>7. Payments & subscriptions</h2>
           <p>
-            Revalidation Copilot offers a free tier with core features (CPD tracking, practice hours, feedback records, and AI drafting).
-            Pro features (AI drafting and PDF portfolio export) require a subscription.
-            Purchases/subscriptions are processed by the platform you used (Apple App Store or Google Play).
+            Revalidation Copilot offers a free tier and an optional Pro subscription. The features included in each plan and the current price are shown in the App before purchase.
+            On iOS and Android, subscriptions are processed through Apple App Store or Google Play. Web subscriptions are processed through Stripe Checkout.
           </p>
           <ul>
             <li>We use purchase status information to confirm your entitlement (active subscription/access).</li>
-            <li>Platform providers may process purchase data under their own privacy policies.</li>
-            <li>If you request a refund, it is handled according to the platform’s policies.</li>
+            <li>Mobile subscription management and refund requests go through the relevant store. Web subscription management, including cancellation, is available through the Stripe billing portal.</li>
+            <li>Refund requests are handled through the purchase channel, subject to applicable law.</li>
           </ul>
           <div class="notice">
             <strong>Note:</strong> we do not receive your full payment card details.
@@ -399,23 +410,30 @@
             We do not allow them to use your portfolio content for their own marketing.
           </p>
 
-          <h3>8.1 Categories of providers</h3>
+          <h3>8.1 Providers and what they do</h3>
           <ul>
-            <li><strong>Authentication, database, and storage</strong> (to store your account and portfolio data securely).</li>
-            <li><strong>AI processing</strong> (to generate drafts from your inputs when you request AI features).</li>
-            <li><strong>Payments/subscription platforms</strong> (Apple/Google) to manage purchases.</li>
-            <li><strong>Customer support email</strong> (to respond to your requests).</li>
-            <li><strong>Diagnostics</strong> (crash/error reporting to keep the App stable).</li>
+            <li><strong>Supabase:</strong> account authentication, database, file storage, and App backend services.</li>
+            <li><strong>OpenAI:</strong> AI drafting and voice transcription when you request those features.</li>
+            <li><strong>Apple App Store and Google Play:</strong> mobile purchases and subscription management. <strong>Stripe:</strong> web checkout, payments, and subscription management.</li>
+            <li><strong>Firebase Analytics, UXCam, and PostHog:</strong> app usage, product analytics, diagnostics, and session replay. PostHog may capture session replay on mobile. On the web, PostHog and UXCam start only after you allow analytics.</li>
+            <li><strong>Meta App Events:</strong> selected app events for attribution and campaign measurement. On iOS, advertiser tracking follows your Apple App Tracking Transparency choice. Limited app event processing may still occur when advertiser tracking is disabled.</li>
+            <li><strong>Brevo and Resend:</strong> marketing list management and service email delivery.</li>
+            <li><strong>Firebase Cloud Messaging:</strong> push notification delivery when you enable notifications.</li>
+            <li><strong>Google Analytics, Cloudflare Workers, Notion, and Supabase:</strong> public website pageview and campaign attribution data.</li>
           </ul>
 
           <h3>8.2 What we never do</h3>
           <ul>
             <li>We do not sell personal data.</li>
             <li>We do not share your portfolio content with advertisers.</li>
-            <li>We do not use your data to track you across other companies’ apps or websites for advertising purposes.</li>
+            <li>We do not send portfolio text to Meta or use it to build advertising audiences.</li>
           </ul>
 
-          <h3>8.3 Legal disclosures</h3>
+          <h3>8.3 Analytics and privacy controls</h3>
+          <p>Firebase Analytics, UXCam, and PostHog may process app and device identifiers, account IDs, plan or profession labels, feature events, and technical information. PostHog may capture session replay on mobile. On the web, PostHog and UXCam are started only after you choose “Allow analytics.” We use masking and screen occlusion on sensitive areas where configured. On iOS, Meta advertiser tracking is configured according to your Apple App Tracking Transparency choice. You can change the web analytics choice in Settings and manage iOS tracking permission in device settings.</p>
+          <p>For public website attribution, pageview details may include the page URL and path, referrer, campaign labels, and browser user-agent. These records are stored in Notion and Supabase for campaign reporting. You can remove campaign tags from a URL before visiting and manage local storage and cookies through your browser.</p>
+
+          <h3>8.4 Legal disclosures</h3>
           <p>
             We may disclose information if required by law, court order, or to respond to valid legal process, or to protect our rights, users, or the public.
           </p>
@@ -476,6 +494,11 @@
                 <td>Diagnostics (crash/error logs)</td>
                 <td>Typically 90 days</td>
                 <td>Used to investigate and fix reliability issues.</td>
+              </tr>
+              <tr>
+                <td>Website pageview and campaign attribution</td>
+                <td>While needed for traffic and campaign reporting</td>
+                <td>Pageview details are stored in Notion and Supabase and are separate from portfolio content.</td>
               </tr>
               <tr>
                 <td>Backups</td>
@@ -570,7 +593,7 @@
           <h2>16. Changes to this Privacy Policy</h2>
           <p>
             We may update this Privacy Policy from time to time. We will post the updated version on this page and update the effective date.
-            Continued use of the App after changes take effect means you accept the updated policy.
+            Where a change requires notice or consent, we will provide it as required by law.
           </p>
           <a class="toplink" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'}); return false;">Back to top</a>
         </section>
@@ -581,6 +604,7 @@
           <ul>
             <li><strong>Beemal Innovation Ltd</strong></li>
             <li>Email: <a href="mailto:support@revalidationaicopilot.co.uk">support@revalidationaicopilot.co.uk</a></li>
+            <li>Address: Arden Place, Luton LU2 7YE</li>
           </ul>
           <p class="small muted">
             If you are in the UK, you can also contact the Information Commissioner’s Office (ICO) if you believe your data protection rights have been infringed.
@@ -600,14 +624,14 @@
           <p>
             Everyone on the NMC register must collect five pieces of practice-related feedback
             every three years as part of revalidation. They asked you because you have seen
-            their practice — as a colleague, a manager, another professional, a student, or
+            their practice, as a colleague, a manager, another professional, a student, or
             as someone they cared for.
           </p>
 
           <h3>What we collect</h3>
           <ul>
             <li>The feedback you write.</li>
-            <li>Your name and your relationship to them, <strong>if you choose to give them</strong>. Both are optional — feedback may be anonymous.</li>
+            <li>Your name and your relationship to them, <strong>if you choose to give them</strong>. Both are optional, and feedback may be anonymous.</li>
             <li>The date you say the events happened, if you give one.</li>
           </ul>
           <p>
@@ -649,7 +673,7 @@
             You can ask us for a copy of what you submitted, ask us to correct it, or ask us to
             delete it. Email
             <a href="mailto:support@revalidationaicopilot.co.uk">support@revalidationaicopilot.co.uk</a>
-            and tell us roughly when you submitted it and who asked you — we need that to find
+            and tell us roughly when you submitted it and who asked you. We need that to find
             it, because we hold nothing else that identifies you.
           </p>
           <p class="small muted">
