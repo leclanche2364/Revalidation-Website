@@ -68,7 +68,16 @@
 <div class="post-meta"><span>Practice Hours</span><span>NMC Revalidation</span></div>
 <h1>NMC Practice Hours Calculator</h1>
 <p class="intro">Most nurses, midwives and nursing associates need 450 practice hours over three years for NMC revalidation. Calculate your remaining hours and shifts free, without signing up. Your entries stay on this page.</p>
-<details class="privacy"><summary>Privacy and optional analytics</summary><label class="check"><input type="checkbox" autocomplete="off" id="analytics">Allow Google Analytics to count visits, starts, calculations and app clicks on this page. Optional. No entries or results are sent. Untick to stop.</label></details>
+<button hidden type="button" id="preferences" aria-haspopup="dialog">Analytics settings</button>
+<dialog id="analytics" aria-labelledby="choice-title" aria-describedby="choice-info">
+  <h2 id="choice-title">Help improve this calculator?</h2>
+  <p id="choice-info">Can we use Google Analytics to count visits, starts, calculations and app clicks on this page? We never send your entries or results to Google Analytics.</p>
+  <p>You can change your choice in Analytics settings at any time on this page.</p>
+  <div>
+    <button type="button" id="decline">No thanks</button>
+    <button type="button" id="allow">Allow analytics</button>
+  </div>
+</dialog>
 <noscript>Turn on JavaScript for the calculator, or use the worked examples below.</noscript>
 <div id="calculator" hidden>
 <form method="dialog" autocomplete="off" novalidate>

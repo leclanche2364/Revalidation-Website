@@ -177,8 +177,20 @@ function track(action, once = true) {
   else frame.contentWindow.postMessage(action, '*')
 }
 
-get('analytics').onchange = event => {
-  if (!event.target.checked) {
+const choice = get('analytics')
+const preferences = get('preferences')
+preferences.hidden = false
+preferences.onclick = () => choice.showModal()
+get('decline').onclick = () => setAnalytics(false)
+get('allow').onclick = () => setAnalytics(true)
+choice.showModal()
+
+function setAnalytics(enabled) {
+  choice.close()
+  preferences.textContent = enabled ? 'Analytics settings (on)' : 'Analytics settings (off)'
+  get('decline').textContent = enabled ? 'Stop analytics' : 'No thanks'
+  if (enabled && frame) return
+  if (!enabled) {
     frame?.remove()
     frame = null
     pending = []
