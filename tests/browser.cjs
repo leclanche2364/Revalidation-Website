@@ -31,7 +31,19 @@ async function main() {
       await fill('NurseshiftMin','30')
       await check('14 more')
       assert.equal(await p.evaluate(()=>document.activeElement.id),'result')
-      if (width<768) await p.screenshot({path:'/private/tmp/rc-result-'+width+'.png'})
+      for (const section of ['#result','.closing']) {
+        const block = p.locator(section)
+        assert.equal(await block.locator('.action').getAttribute('href'),'https://app.revalidationaicopilot.co.uk/')
+        assert.equal(await block.locator('.phone a').getAttribute('href'),'/get?s=ph')
+        const qr = block.locator('.phone img')
+        assert.equal(await qr.isVisible(),width>=1024)
+        if (width>=1024) {
+          assert.ok(await qr.evaluate(img=>img.complete && img.naturalWidth>0))
+          await qr.screenshot({path:'/private/tmp/rc-scan.png'})
+        }
+        if ([390,1280].includes(width)) await block.screenshot({path:'/private/tmp/rc-'+section.slice(1)+'-'+width+'.png'})
+      }
+      if (width<768) await p.screenshot({path:'/private/tmp/rc-viewport-'+width+'.png'})
       await p.evaluate(()=>scrollTo(0,0))
       await p.screenshot({path:"/private/tmp/rc-preview-"+width+".png"})
       await p.screenshot({path:'/private/tmp/rc-hours-'+width+'.png',fullPage:true})
@@ -81,6 +93,19 @@ async function main() {
       console.log(width,'passed')
       await p.close()
     }
+    for (const [userAgent,host] of [['iPhone','apps.apple.com'],['Android','play.google.com']]) {
+      const phone = await browser.newPage({userAgent})
+      const outbound = []
+      await phone.route(/^https:/,r=>{
+        outbound.push(r.request().url())
+        return r.fulfill({contentType:'text/html',body:'Store'})
+      })
+      await phone.goto(new URL('/get.html?s=ph',url).href)
+      await phone.waitForURL('https://'+host+'/**',{timeout:5000})
+      assert.equal(outbound.length,1)
+      assert.ok(!outbound[0].includes('referrer='))
+      await phone.close()
+    }
     const consent = await browser.newPage()
     const network = []
     consent.on('request',request=>{
@@ -98,13 +123,16 @@ async function main() {
     await consent.locator('[name=Nursetotal]').fill('317')
     for (let i=0;i<2;i++) await consent.getByText('Calculate hours',{exact:true}).click()
     await consent.evaluate(()=>{
-      document.addEventListener('click',e=>e.preventDefault(),{once:true})
-      document.querySelector('#result .action').click()
+      document.addEventListener('click',e=>{ if(e.target.closest('a')) e.preventDefault() })
+      for (const link of document.querySelectorAll('.app-options a')) link.click()
     })
-    await frame.waitForFunction(()=>window.dataLayer?.filter(e=>e[0]==='event').length >= 4,null,{polling:50,timeout:3500})
+    await frame.waitForFunction(()=>window.dataLayer?.filter(e=>e[0]==='event').length >= 7,null,{polling:50,timeout:3500})
     const events = await frame.evaluate(()=>window.dataLayer.filter(e=>e[0]==='event').map(e=>[e[1],e[2]]))
-    assert.deepEqual(events.map(e=>e[0]),['viewed','started','completed','cta_clicked'].map(x=>'practice_hours_calculator_'+x))
+    assert.deepEqual(events.map(e=>e[0]),['viewed','started','completed','cta_clicked','cta_clicked','cta_clicked','cta_clicked'].map(x=>'practice_hours_calculator_'+x))
     assert.deepEqual(events[3][1],{tool_id:'practice_hours',placement:'result',destination:'web_app'})
+    assert.deepEqual(events.slice(3).map(([,p])=>[p.placement,p.destination]),[
+      ['result','web_app'],['result','download'],['footer','web_app'],['footer','download']
+    ])
     assert.ok(!JSON.stringify(events).includes('317'))
     assert.deepEqual(network,['https://www.googletagmanager.com/gtag/js?id=G-0CJ1TLM25S'])
     assert.equal(await frame.evaluate(()=>{try{return !!parent.document}catch{return false}}),false)

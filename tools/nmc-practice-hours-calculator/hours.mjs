@@ -115,9 +115,9 @@ function show(result, today, data) {
     ${unusual ? '<strong>These figures look high. Check your entries and discuss a realistic plan with your manager.</strong>' : ''}
     <p>Practice hours only. Eligibility, dates and evidence are unverified. Check estimates against your records. Plans are separate from completed hours. Work within safe limits.</p>
     ${remaining ? '<a href="#short">NMC guidance if you are short</a>' : ''}
-    <p>Keep a log of dates, scope and hours alongside CPD, feedback and reflections in Revalidation Copilot.</p>
-    <a class="action" href="https://app.revalidationaicopilot.co.uk/">Start your free revalidation portfolio</a>
-    <p><a href="/download.html">Get the mobile app</a></p>`
+    <h3>${remaining ? 'Keep track after each shift' : 'Keep your evidence together'}</h3>
+    <p>Record your dates, hours and type of work in Revalidation Copilot. Calculator entries don’t transfer automatically.</p>`
+  panel.append(document.querySelector('.closing .app-options').cloneNode(true))
   get('example').hidden = true
   panel.hidden = false
   track("completed")
@@ -205,6 +205,8 @@ document.addEventListener('click', event => {
   const link = event.target.closest('a')
   if (link?.closest('#result')) {
     if (link.matches('.action')) track('result',false)
-    else if (link.pathname === '/download.html') track('download',false)
-  } else if (link?.matches('article .action')) track('footer',false)
+    else if (link.pathname === '/get') track('download',false)
+  } else if (link?.closest('.closing')) {
+    track(link.matches('.action') ? 'footer' : 'footer_download', false)
+  }
 })

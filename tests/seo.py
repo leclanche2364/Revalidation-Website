@@ -19,6 +19,12 @@ for path in [Path('index.html'), Path('consultation/index.html'), Path('blog/ind
     assert f'href="{route}"' in path.read_text(), path
 for block in re.findall('<script type="application/ld[+]json">(.*?)</script>',html,re.S):
     assert json.loads(block)['url'] == canonical
+config = json.loads(Path('vercel.json').read_text())
+assert {'source':'/site.xml', 'destination':'/sitemap.xml', 'permanent':True} in config['redirects']
+rewrites = {r['source']:r['destination'] for r in config['rewrites']}
+assert rewrites['/get'] == '/get.html'
 for dest in re.findall('(?:src|href)="(/[^"]*)"',html):
+    path, separator, query = dest.partition('?')
+    dest = rewrites.get(path,path) + separator + query
     assert urlopen('http://127.0.0.1:8397'+dest).status == 200, dest
 print('Static HTML, sitemap, inbound links and calculator destinations passed')

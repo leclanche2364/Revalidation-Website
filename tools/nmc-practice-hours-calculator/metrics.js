@@ -17,7 +17,8 @@ if (parent !== window && self.origin === 'null') {
     ['viewed', {}], ['started', {}], ['completed', {}],
     ['result', {placement:'result',destination:'web_app'}],
     ['download', {placement:'result',destination:'download'}],
-    ['footer', {placement:'footer',destination:'web_app'}]
+    ['footer', {placement:'footer',destination:'web_app'}],
+    ['footer_download', {placement:'footer',destination:'download'}]
   ])
   window.addEventListener('message', event => {
     if (event.source !== parent || event.origin !== location.origin || !actions.has(event.data)) return

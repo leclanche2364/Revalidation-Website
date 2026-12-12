@@ -1,4 +1,7 @@
 {
+  "redirects": [
+    { "source": "/site.xml", "destination": "/sitemap.xml", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/feedback", "destination": "/api/feedback" },
     { "source": "/feedback/", "destination": "/api/feedback" },
