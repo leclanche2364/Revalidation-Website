@@ -28,3 +28,29 @@ for dest in re.findall('(?:src|href)="(/[^"]*)"',html):
     dest = rewrites.get(path,path) + separator + query
     assert urlopen('http://127.0.0.1:8397'+dest).status == 200, dest
 print('Static HTML, sitemap, inbound links and calculator destinations passed')
+
+# Cross-check the public calculator and its referral pages as a single search journey.
+site = 'https://www.revalidationaicopilot.co.uk'
+urls = [loc.text for loc in locations]
+assert len(set(urls)) == len(urls)
+assert 'Disallow: /tools' not in Path('robots.txt').read_text()
+titles, descriptions = set(), set()
+for file in [Path(route[1:] + 'index.html'), Path('index.html'), Path('consultation/index.html'), *Path('blog').glob('*.html')]:
+    source = file.read_text()
+    if file != Path(route[1:] + 'index.html') and route not in source:
+        continue
+    expected = site + '/' + str(file).removesuffix('index.html')
+    assert re.findall(r'<link rel="canonical" href="([^"]+)"', source) == [expected], file
+    assert expected in urls, file
+    assert len(re.findall(r'<h1\b', source)) == 1, file
+    for pattern, seen in [(r'<title>(.*?)</title>', titles),
+                          (r'<meta name="description" content="([^"]+)"', descriptions)]:
+        values = re.findall(pattern, source)
+        assert len(values) == 1 and values[0].strip() and values[0] not in seen, file
+        seen.add(values[0])
+    for data in re.findall(r'<script type="application/ld\+json">(.*?)</script>', source, re.S):
+        json.loads(data)
+assert f'property="og:url" content="{canonical}"' in html
+assert all(f'id="{fragment}"' in html for fragment in re.findall('href="#([^"]+)"', html))
+assert all(phrase in html for phrase in ['450', '900', '1,350', 'paragraph 52', 'support-worker roles'])
+print('Unique metadata, structured data, internal anchors and static guidance passed')
