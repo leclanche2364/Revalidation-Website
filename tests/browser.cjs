@@ -121,7 +121,15 @@ async function main() {
     })
     await consent.context().route(/^https:/, route =>
       route.fulfill({contentType:'application/javascript',body:'/* blocked analytics */'}))
-    await consent.goto(url)
+    // Vercel can serve the directory index directly without a trailing slash.
+    const slashless = url.slice(0,-1)
+    await consent.route(slashless, route=>route.fulfill({
+      path:'tools/nmc-practice-hours-calculator/index.html',contentType:'text/html; charset=utf-8'
+    }))
+    await consent.goto(slashless)
+    assert.equal(consent.url(),slashless)
+    assert.ok(await consent.locator('.phone img').evaluate(img=>img.complete && img.naturalWidth>0))
+    assert.equal(await consent.locator('header').evaluate(el=>getComputedStyle(el).position),'sticky')
     const ready = consent.waitForEvent('framenavigated', f=>f.url().endsWith('metrics.html'))
     await consent.locator('.privacy summary').click()
     await consent.locator('#analytics').check()

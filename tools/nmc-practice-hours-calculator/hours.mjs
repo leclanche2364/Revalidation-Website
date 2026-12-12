@@ -189,7 +189,7 @@ get('analytics').onchange = event => {
   frame.title = 'Optional usage statistics'
   frame.sandbox = 'allow-scripts'
   frame.referrerPolicy = 'no-referrer'
-  frame.src = 'metrics.html'
+  frame.src = new URL('./metrics.html', import.meta.url).href
   frame.onload = event => {
     if (event.target !== frame || !pending) return
     for (const action of pending) frame.contentWindow.postMessage(action, '*')
