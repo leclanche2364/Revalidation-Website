@@ -115,7 +115,9 @@ function show(result, today, data) {
     ${unusual ? '<strong>These figures look high. Check your entries and discuss a realistic plan with your manager.</strong>' : ''}
     <p>Practice hours only. Eligibility, dates and evidence are unverified. Check estimates against your records. Plans are separate from completed hours. Work within safe limits.</p>
     ${remaining ? '<a href="#short">NMC guidance if you are short</a>' : ''}
-    <p>Keep a log of dates, scope and hours alongside CPD, feedback and reflections in Revalidation Copilot. Calculator entries don’t transfer automatically.</p>`
+    <h3>${remaining ? 'Keep track of the hours you work next' : 'Have your practice records ready for confirmation'}</h3>
+    <p>${remaining ? 'Log your completed hours in Revalidation Copilot. Add new hours as you work them so you won’t need to count from scratch.' : 'Record your dates, scope of practice and hours in Revalidation Copilot alongside your CPD, feedback and reflections.'}</p>
+    <p>Enter your checked hours in the app. Calculator entries don’t transfer automatically.</p>`
   panel.append(document.querySelector('.closing .app-options').cloneNode(true))
   get('example').hidden = true
   panel.hidden = false
@@ -214,7 +216,9 @@ form.addEventListener('input', () => track('started'))
 form.addEventListener('submit', () => track('started'), true)
 document.addEventListener('click', event => {
   const link = event.target.closest('a')
-  if (link?.closest('#result')) {
+  if (link?.closest('.log-tip')) track('example',false)
+  else if (link?.closest('.log-prompt')) track(link.matches('.action') ? 'guide' : 'guide_download',false)
+  else if (link?.closest('#result')) {
     if (link.matches('.action')) track('result',false)
     else if (link.pathname === '/get') track('download',false)
   } else if (link?.closest('.closing')) {

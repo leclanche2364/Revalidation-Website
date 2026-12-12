@@ -15,6 +15,9 @@ if (parent !== window && self.origin === 'null') {
   })
   const actions = new Map([
     ['viewed', {}], ['started', {}], ['completed', {}],
+    ['example', {placement:'example',destination:'web_app'}],
+    ['guide', {placement:'guide',destination:'web_app'}],
+    ['guide_download', {placement:'guide',destination:'download'}],
     ['result', {placement:'result',destination:'web_app'}],
     ['download', {placement:'result',destination:'download'}],
     ['footer', {placement:'footer',destination:'web_app'}],

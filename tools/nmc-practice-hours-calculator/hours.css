@@ -42,6 +42,13 @@ summary {cursor:pointer;padding:13px 0;color:#175071}
 #error {display:block;color:#a31d29;font-weight:650}
 [aria-invalid] {border:2px solid #a31d29}
 article {max-width:720px;margin:2rem auto}
+.log-tip {border-top:1px solid #dbe6ee;padding-top:1rem;margin-bottom:0}
+.log-tip strong,.log-tip a {display:block}
+.log-tip a {margin-top:.5rem;font-weight:650}
+.log-prompt {background:#eef9f5;border:1px solid #c6e7dc;padding:clamp(1rem,4vw,1.6rem);border-radius:18px;margin:2rem 0}
+.log-prompt h3 {margin:0;font-size:1.25rem;line-height:1.3}
+.log-prompt div {display:flex;align-items:center;flex-wrap:wrap;gap:1rem}
+.log-prompt .btn {white-space:normal;text-align:center}
 article h2:first-child {margin-top:0}
 table {width:100%;border-collapse:collapse;margin:1.5rem 0}
 th,td {padding:.7rem;border:1px solid #dbe6ee;text-align:left}

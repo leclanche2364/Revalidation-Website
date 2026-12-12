@@ -21,6 +21,8 @@ async function main() {
       else await p.locator('#decline').click()
       assert.ok(await popup.isHidden())
       assert.equal(p.frames().length,1)
+      assert.equal(await p.locator('.log-tip a').getAttribute('href'),'https://app.revalidationaicopilot.co.uk/')
+      assert.deepEqual(await p.locator('.log-prompt a').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('href'))),['https://app.revalidationaicopilot.co.uk/','/get?s=ph'])
       const logo = p.locator('header .logo img')
       assert.equal(await logo.getAttribute('src'),'/logo.png')
       assert.ok(await logo.evaluate(img=>img.naturalWidth>0))
@@ -147,14 +149,14 @@ async function main() {
     for (let i=0;i<2;i++) await consent.getByText('Calculate hours',{exact:true}).click()
     await consent.evaluate(()=>{
       document.addEventListener('click',e=>{ if(e.target.closest('a')) e.preventDefault() })
-      for (const link of document.querySelectorAll('.app-options a')) link.click()
+      for (const link of document.querySelectorAll('.app-options a, .log-prompt a')) link.click()
     })
-    await frame.waitForFunction(()=>window.dataLayer?.filter(e=>e[0]==='event').length >= 7,null,{polling:50,timeout:3500})
+    await frame.waitForFunction(()=>window.dataLayer?.filter(e=>e[0]==='event').length >= 9,null,{polling:50,timeout:3500})
     const events = await frame.evaluate(()=>window.dataLayer.filter(e=>e[0]==='event').map(e=>[e[1],e[2]]))
-    assert.deepEqual(events.map(e=>e[0]),['viewed','started','completed','cta_clicked','cta_clicked','cta_clicked','cta_clicked'].map(x=>'practice_hours_calculator_'+x))
+    assert.deepEqual(events.map(e=>e[0]),['viewed','started','completed','cta_clicked','cta_clicked','cta_clicked','cta_clicked','cta_clicked','cta_clicked'].map(x=>'practice_hours_calculator_'+x))
     assert.deepEqual(events[3][1],{tool_id:'practice_hours',placement:'result',destination:'web_app'})
     assert.deepEqual(events.slice(3).map(([,p])=>[p.placement,p.destination]),[
-      ['result','web_app'],['result','download'],['footer','web_app'],['footer','download']
+      ['result','web_app'],['result','download'],['guide','web_app'],['guide','download'],['footer','web_app'],['footer','download']
     ])
     assert.ok(!JSON.stringify(events).includes('317'))
     assert.deepEqual(network,['https://www.googletagmanager.com/gtag/js?id=G-0CJ1TLM25S'])
