@@ -115,8 +115,7 @@ function show(result, today, data) {
     ${unusual ? '<strong>These figures look high. Check your entries and discuss a realistic plan with your manager.</strong>' : ''}
     <p>Practice hours only. Eligibility, dates and evidence are unverified. Check estimates against your records. Plans are separate from completed hours. Work within safe limits.</p>
     ${remaining ? '<a href="#short">NMC guidance if you are short</a>' : ''}
-    <h3>${remaining ? 'Keep track after each shift' : 'Keep your evidence together'}</h3>
-    <p>Record your dates, hours and type of work in Revalidation Copilot. Calculator entries don’t transfer automatically.</p>`
+    <p>Keep a log of dates, scope and hours alongside CPD, feedback and reflections in Revalidation Copilot. Calculator entries don’t transfer automatically.</p>`
   panel.append(document.querySelector('.closing .app-options').cloneNode(true))
   get('example').hidden = true
   panel.hidden = false
