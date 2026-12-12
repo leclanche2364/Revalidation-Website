@@ -39,15 +39,20 @@
 </script>
 <link rel="icon" href="/favicon.svg">
 <link rel="stylesheet" href="hours.css">
+<link rel="stylesheet" href="/css/ui-polish.css">
 <link rel="modulepreload" href="rules.mjs">
 <script type="module" src="hours.mjs"></script>
 </head>
 <body>
 <a class="skip" href="#calculator">Skip to calculator</a>
-<header><nav><a class="brand" href="/"><b>R</b> Revalidation Copilot</a>
-<a href="/blog/">Guides</a><a href="/consultation/">Consultation Wizard</a></nav></header>
-<main>
-<p class="tag">Free tool &nbsp; / &nbsp; Revalidation planning</p>
+<header>
+  <nav class="container nav">
+    <a href="/" class="logo"><img src="/logo.png" alt="" width="32" height="32"> Revalidation Copilot</a>
+    <a href="/blog/" class="btn">← Back to Blog</a>
+  </nav>
+</header>
+<main class="container">
+<div class="post-meta"><span>Practice Hours</span><span>NMC Revalidation</span></div>
 <h1>NMC Practice Hours Calculator</h1>
 <p class="intro">See how many hours you have left and how many shifts that could take. No sign-up. Your entries stay on this page.</p>
 <details class="privacy"><summary>Privacy and optional analytics</summary><label class="check"><input type="checkbox" autocomplete="off" id="analytics">Allow Google Analytics to count visits, starts, calculations and app clicks on this page. Optional. No entries or results are sent. Untick to stop.</label></details>
@@ -67,7 +72,7 @@
 <label>Intended application<input type="date" name="apply"></label>
 <label>MyNMC application deadline<input type="date" name="due"></label>
 </details>
-<button>Calculate hours</button>
+<button class="btn">Calculate hours</button>
 </div>
 <button type="reset">Reset</button>
 </form>
@@ -123,11 +128,13 @@
 <h2 id="sources">NMC sources</h2>
 <p>Alongside the NMC pages linked above, see <a href="https://www.nmc.org.uk/globalassets/sitedocuments/revalidation/multiple-registrations-and-additional-qualifications-guidance.pdf">multiple registrations (PDF)</a> and <a href="https://www.nmc.org.uk/globalassets/sitedocuments/revalidation/how-to-revalidate-booklet.pdf">How to revalidate (PDF, pages 18 and 19)</a>.</p>
 <p>Sources checked 12 December 2026. Revalidation Copilot is independent and has no NMC endorsement.</p>
+</article>
 <aside class="closing">
+<div class="cta-copy"><span class="eyebrow">Get started</span>
 <h2>Keep your portfolio together</h2>
-<p>Record practice hours, CPD, feedback and reflections as you go.</p>
+<p>Record practice hours, CPD, feedback and reflections as you go.</p></div>
 <div class="app-options">
-  <a class="action" href="https://app.revalidationaicopilot.co.uk/">Start your free revalidation portfolio</a>
+  <a class="action btn" href="https://app.revalidationaicopilot.co.uk/">Start your free revalidation portfolio</a>
   <div class="phone">
     <img src="phone.svg" width="128" height="128" alt="Scan to open Revalidation Copilot in your phone’s app store">
     <div><strong>Prefer your phone?</strong>
@@ -137,8 +144,12 @@
   </div>
 </div>
 </aside>
-</article>
 </main>
-<footer><a href="/consultation/">Consultation Wizard</a> · <a href="/privacy.html">Privacy</a> · <a href="/contact.html">Contact</a></footer>
+<footer>
+  <div class="container">
+    <a href="/">Home</a> · <a href="/features.html">Features</a> · <a href="/how-it-works.html">How It Works</a> · <a href="/blog/">Blog</a> · <a href="/consultation/">Consultation Wizard</a> · <a href="/support.html">Support</a> · <a href="/contact.html">Contact</a> · <a href="/privacy.html">Privacy</a><br>
+    <small>&copy; 2026 Beemal Innovation Ltd. Not affiliated with the NMC.</small>
+  </div>
+</footer>
 </body>
 </html>

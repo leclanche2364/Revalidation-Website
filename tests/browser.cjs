@@ -14,6 +14,14 @@ async function main() {
       p.on('request',r=>requests.push(r.url()))
       await p.route('https://**',r=>r.abort())
       await p.goto(url)
+      const logo = p.locator('header .logo img')
+      assert.equal(await logo.getAttribute('src'),'/logo.png')
+      assert.ok(await logo.evaluate(img=>img.naturalWidth>0))
+      const sharedGreen = await p.locator('header .btn').evaluate(el=>getComputedStyle(el).backgroundColor)
+      assert.equal(sharedGreen,'rgb(8, 124, 100)')
+      for (const selector of ['#standard .btn','.closing .action']) {
+        assert.equal(await p.locator(selector).evaluate(el=>getComputedStyle(el).backgroundColor),sharedGreen)
+      }
       const field = name => p.locator('[name="'+name+'"]')
       const button = name => p.getByRole('button',{name}).click()
       const fill = (name,v) => field(name).fill(v)
