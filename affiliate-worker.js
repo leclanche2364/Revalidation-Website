@@ -86,12 +86,15 @@ export default {
           'Loaded At': { date: { start: now } },
         };
         if (body.referrer) {
-          props['Referrer URL'] = { url: body.referrer.substring(0, 2000) };
+          props['Referrer URL'] = { url: 'https://' + body.referrer.substring(0, 200) + '/' };
         }
 
         const supa = await supabaseInsert(env, {
           event_type: 'pageview',
           page: body.page || 'Other',
+          first_page: body.first_page || '',
+          first_source: body.first_source || '',
+          last_source: body.last_source || '',
           path: body.path || '',
           source: sourceLabel,
           medium: mediumLabel,
@@ -137,6 +140,20 @@ export default {
         });
       }
 
+      // Public campaign link click. Only the validated code and fixed labels are stored.
+      if (body.type === 'track_go_click') {
+        const code = String(body.code || '');
+        const channel = String(body.source || '');
+        if (!/^rc-[a-z0-9]{7,10}-(linkedin|instagram|tiktok|youtube|facebook|email|ad|qr|poster|invite|event|game)-(video|carousel|post|tile)$/.test(code) || code.length > 30 || code.split('-')[2] !== channel) {
+          return new Response(JSON.stringify({ error: 'Use a valid campaign link.' }), { status: 400, headers: { ...headers, 'Content-Type': 'application/json' } });
+        }
+        const supa = await supabaseInsert(env, {
+          event_type: 'go_click', page: 'Go', path: '/go', store: ['ios', 'android', 'web'].includes(body.store) ? body.store : 'web',
+          source: channel, medium: String(body.medium || '').substring(0, 50), campaign: code,
+        });
+        return new Response(JSON.stringify({ ok: !!supa.ok }), { headers: { ...headers, 'Content-Type': 'application/json' } });
+      }
+
       // Route: download click tracking
       if (body.type === 'track_download_click') {
         const now = new Date().toISOString();
@@ -146,7 +163,9 @@ export default {
 
         const supa = await supabaseInsert(env, {
           event_type: 'download_click',
-          page: 'Download',
+          page: String(body.page || 'Download').substring(0, 200),
+          first_page: String(body.first_page || '').substring(0, 200),
+          last_source: String(body.last_source || '').substring(0, 100),
           store: storeLabel,
           source: sourceLabel,
           medium: body.medium && body.medium !== 'none' ? body.medium : 'direct',

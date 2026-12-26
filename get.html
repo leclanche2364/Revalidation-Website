@@ -51,7 +51,11 @@
         source: 'website',
         medium: medium,
         campaign: 'qr',
-        url: location.href
+        first_source: 'website',
+        last_source: 'website',
+        first_page: '/get',
+        page: 'Get',
+        url: location.origin + location.pathname
       }));
     } catch (e) {}
   }
