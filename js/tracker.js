@@ -1,94 +1,62 @@
-// Revalidation Copilot — source tracking
-// Captures where users come from and sends to Cloudflare Worker → Notion
-// Fires once per page load. Silent on failure.
+// Revalidation Copilot source tracking. A real external touch survives later pages.
+(function () {
+  const host = location.hostname.toLowerCase();
+  if (host === 'localhost' || host === '127.0.0.1' || host === 'vercel.app' || host.endsWith('.vercel.app')) return;
+  if (navigator.webdriver || document.hidden) return;
 
-(function() {
-  if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') return;
-
-  const params = new URLSearchParams(window.location.search);
-  const path = window.location.pathname;
-
-  // Determine page category
-  let page = 'Other';
-  if (path === '/' || path === '') page = 'Home';
-  else if (path.includes('download')) page = 'Download';
-  else if (path.includes('feature')) page = 'Features';
-  else if (path.includes('blog') || path.includes('seo')) page = 'Blog';
-  else if (path.includes('pricing')) page = 'Pricing';
-  else if (path.includes('contact')) page = 'Contact';
-  else if (path.includes('affiliate')) page = 'Affiliate';
-  else if (path.includes('consultation')) page = 'Consultation';
-
-  // Work out the source
-  let source = 'Direct';
-  const ref = document.referrer || '';
-  const utmSource = params.get('utm_source');
-
-  if (utmSource) {
-    source = utmSource;
-  } else if (ref.includes('google')) {
-    source = 'Google Search';
-  } else if (ref.includes('tiktok')) {
-    source = 'TikTok';
-  } else if (ref.includes('instagram') || ref.includes('ig.')) {
-    source = 'Instagram';
-  } else if (ref.includes('facebook') || ref.includes('fb.')) {
-    source = 'Facebook';
-  } else if (ref.includes('youtube') || ref.includes('youtu')) {
-    source = 'YouTube';
-  } else if (ref.includes('x.com') || ref.includes('twitter')) {
-    source = 'Twitter/X';
-  } else if (ref.includes('linkedin')) {
-    source = 'LinkedIn';
-  } else if (ref.includes('reddit')) {
-    source = 'Reddit';
-  } else if (ref.includes('t.co') || ref.includes('bit.ly') || ref.includes('buff.ly')) {
-    source = 'Referral';
-  } else if (ref) {
-    source = 'Referral';
-  }
-
-  const medium = params.get('utm_medium') || (source === 'Google Search' ? 'organic' : (ref ? 'referral' : 'direct'));
-  const campaign = params.get('utm_campaign') || '';
-
-  // Persist UTM attribution so later pages (e.g. /download.html) keep the source.
-  // First touch never overwritten; last touch updated on every UTM-bearing visit.
-  if (utmSource) {
-    try {
-      const touch = { source: source.substring(0, 100), medium: medium.substring(0, 50), campaign: campaign.substring(0, 200), ts: Date.now() };
-      if (!localStorage.getItem('rc_first_utm')) localStorage.setItem('rc_first_utm', JSON.stringify(touch));
-      localStorage.setItem('rc_last_utm', JSON.stringify(touch));
-    } catch (e) {}
-  }
-
-  // Only track meaningful views (skip bots, pings, previews)
-  if (navigator.webdriver) return;
-  if (document.hidden) return;
-
-  const payload = {
-    type: 'track_pageview',
-    page: page,
-    path: path,
-    referrer: ref,
-    source: source.substring(0, 100),
-    medium: medium.substring(0, 50),
-    campaign: campaign.substring(0, 200),
-    userAgent: navigator.userAgent,
-    url: window.location.href,
-  };
-
-  fetch('https://affiliate-signup.odubunmi.workers.dev', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload),
-  }).catch(() => {});
-// Read persisted UTM attribution (first-touch and last-touch). Returns {} if absent.
-window.rcUtmFallback = function() {
+  const params = new URLSearchParams(location.search);
+  const path = location.pathname;
+  const safePath = /^\/(?:go|invite|join|partner-invite)\//.test(path) ? '/' + path.split('/')[1] : path;
+  const clean = (value, limit) => /^[a-z0-9_-]+$/i.test(value || '') ? value.slice(0, limit) : '';
+  const category = path === '/' ? 'Home' : /download/.test(path) ? 'Download' :
+    /feature/.test(path) ? 'Features' : /blog|seo/.test(path) ? 'Blog' :
+    /pricing/.test(path) ? 'Pricing' : /contact/.test(path) ? 'Contact' :
+    /affiliate/.test(path) ? 'Affiliate' : /consultation/.test(path) ? 'Consultation' : 'Other';
+  let refHost = '';
+  try { refHost = new URL(document.referrer).hostname.toLowerCase(); } catch (_) {}
+  const own = refHost === host || refHost.endsWith('.' + host) ||
+    refHost === 'revalidationaicopilot.co.uk' || refHost.endsWith('.revalidationaicopilot.co.uk') ||
+    refHost === 'vercel.app' || refHost.endsWith('.vercel.app');
+  if (own) refHost = '';
+  const match = (domain) => refHost === domain || refHost.endsWith('.' + domain);
+  const engines = [['google.com', 'Google'], ['google.co.uk', 'Google'], ['bing.com', 'Bing'],
+    ['yahoo.com', 'Yahoo'], ['yahoo.co.uk', 'Yahoo'], ['ecosia.org', 'Ecosia'],
+    ['duckduckgo.com', 'DuckDuckGo'], ['search.brave.com', 'Brave']];
+  const social = [['tiktok.com', 'TikTok'], ['instagram.com', 'Instagram'], ['facebook.com', 'Facebook'],
+    ['fb.com', 'Facebook'], ['youtube.com', 'YouTube'], ['youtu.be', 'YouTube'],
+    ['x.com', 'Twitter/X'], ['twitter.com', 'Twitter/X'], ['linkedin.com', 'LinkedIn'], ['reddit.com', 'Reddit']];
+  const email = ['mail.google.com', 'mail.yahoo.com', 'outlook.live.com', 'outlook.office.com', 'mail.proton.me', 'mail.aol.com'].some(match);
+  const engine = !email && engines.find(([domain]) => match(domain));
+  const network = social.find(([domain]) => match(domain));
+  const tagged = clean(params.get('utm_source'), 100);
+  const current = tagged ? { source: tagged, medium: clean(params.get('utm_medium'), 50) || 'campaign',
+    campaign: clean(params.get('utm_campaign'), 200) } : engine ?
+    { source: engine[1], medium: 'organic', campaign: '' } : network ?
+    { source: network[1], medium: 'social', campaign: '' } : email ?
+    { source: 'Email', medium: 'email', campaign: '' } : refHost ?
+    { source: 'Referral', medium: 'referral', campaign: '' } : null;
+  const parse = (key) => { try { return JSON.parse(localStorage.getItem(key)) || {}; } catch (_) { return {}; } };
+  let first = {}, last = {}, firstPage = safePath;
   try {
-    const parse = function(k) { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return {}; } };
-    const first = parse('rc_first_utm');
-    const last = parse('rc_last_utm');
-    return { first: first, last: last };
-  } catch (e) { return { first: {}, last: {} }; }
-};
+    first = parse('rc_first_utm'); last = parse('rc_last_utm');
+    firstPage = localStorage.getItem('rc_first_page') || safePath;
+    if (!localStorage.getItem('rc_first_page')) localStorage.setItem('rc_first_page', safePath);
+    if (current) {
+      const touch = { ...current, ts: Date.now() };
+      if (!first.source || first.source === 'Direct') {
+        first = touch; localStorage.setItem('rc_first_utm', JSON.stringify(touch));
+      }
+      last = touch; localStorage.setItem('rc_last_utm', JSON.stringify(touch));
+    }
+  } catch (_) {}
+  const touch = current || last;
+  window.rcUtmFallback = () => ({ first, last, firstPage });
+  fetch('https://affiliate-signup.odubunmi.workers.dev', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ type: 'track_pageview', page: category, path: safePath,
+      referrer: refHost, source: touch.source || 'Direct', medium: touch.medium || 'direct',
+      campaign: touch.campaign || '', first_source: first.source || 'Direct',
+      last_source: last.source || 'Direct', first_page: firstPage,
+      url: location.origin + safePath }),
+  }).catch(() => {});
 })();

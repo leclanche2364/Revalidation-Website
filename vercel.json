@@ -1,33 +1,71 @@
 {
   "redirects": [
-    { "source": "/site.xml", "destination": "/sitemap.xml", "permanent": true }
+    {
+      "source": "/site.xml",
+      "destination": "/sitemap.xml",
+      "permanent": true
+    }
   ],
   "rewrites": [
-    { "source": "/feedback", "destination": "/api/feedback" },
-    { "source": "/feedback/", "destination": "/api/feedback" },
-    { "source": "/feedback/:slug*", "destination": "/api/feedback" },
-    { "source": "/get", "destination": "/get.html" },
-    { "source": "/app", "destination": "/get.html" },
-    { "source": "/app/:slug*", "destination": "/get.html" }
+    {
+      "source": "/go/:code",
+      "destination": "/api/go?code=:code"
+    },
+    {
+      "source": "/feedback",
+      "destination": "/api/feedback"
+    },
+    {
+      "source": "/feedback/",
+      "destination": "/api/feedback"
+    },
+    {
+      "source": "/feedback/:slug*",
+      "destination": "/api/feedback"
+    },
+    {
+      "source": "/get",
+      "destination": "/get.html"
+    },
+    {
+      "source": "/app",
+      "destination": "/get.html"
+    },
+    {
+      "source": "/app/:slug*",
+      "destination": "/get.html"
+    }
   ],
   "headers": [
     {
       "source": "/.well-known/assetlinks.json",
       "headers": [
-        { "key": "Content-Type", "value": "application/json" }
+        {
+          "key": "Content-Type",
+          "value": "application/json"
+        }
       ]
     },
     {
       "source": "/.well-known/apple-app-site-association",
       "headers": [
-        { "key": "Content-Type", "value": "application/json" }
+        {
+          "key": "Content-Type",
+          "value": "application/json"
+        }
       ]
     },
     {
       "source": "/feedback-form.html",
       "headers": [
-        { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
-        { "key": "Referrer-Policy", "value": "no-referrer" }
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        }
       ]
     }
   ]

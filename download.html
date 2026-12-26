@@ -238,24 +238,28 @@
         btn.addEventListener('click', function(e) {
           var store = btn.href.includes('apps.apple.com') ? 'ios' : 'android';
           // Attribution: current URL params first, else persisted UTM from earlier pages
-          var utm = (window.rcUtmFallback && window.rcUtmFallback()) || { first: {}, last: {} };
+          var utm = (window.rcUtmFallback && window.rcUtmFallback()) || { first: {}, last: {}, firstPage: location.pathname };
           var pick = function(key, fallback) {
-            return params.get(key) || (utm.last && utm.last[key.replace('utm_', '')]) || (utm.first && utm.first[key.replace('utm_', '')]) || fallback;
+            var value = params.get(key) || (utm.last && utm.last[key.replace('utm_', '')]) || (utm.first && utm.first[key.replace('utm_', '')]) || fallback;
+            return /^[a-z0-9_/-]+$/i.test(value) ? value.slice(0, 200) : fallback;
           };
-          fetch('https://affiliate-signup.odubunmi.workers.dev', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
+          var event = {
               type: 'track_download_click',
               store: store,
               source: pick('utm_source', 'Direct'),
               medium: pick('utm_medium', 'direct'),
               campaign: pick('utm_campaign', ''),
-              first_source: utm.first && utm.first.source || '',
-              page: document.title || 'Download',
-              url: window.location.href,
-            }),
-          }).catch(function(){});
+              first_source: utm.first && utm.first.source || 'Direct',
+              last_source: utm.last && utm.last.source || 'Direct',
+              first_page: utm.firstPage || location.pathname,
+              page: 'Download',
+              url: window.location.origin + window.location.pathname,
+          };
+          var endpoint = 'https://affiliate-signup.odubunmi.workers.dev';
+          if (!navigator.sendBeacon || !navigator.sendBeacon(endpoint, JSON.stringify(event))) {
+            fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(event), keepalive: true }).catch(function(){});
+          }
         });
       });
     })();
